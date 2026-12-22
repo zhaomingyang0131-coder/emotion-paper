@@ -967,3 +967,6 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
   .choice-card,.play-block,.sticker-slot,.paper-tape,.world-tape,.world-direct-tape,
   .brand-icon,.eyebrow span,.actions-heading span{animation:none!important}
 }
+
+/* 点击安全：装饰伪元素永不拦截点击（2026-12-22 点不动排查加固） */
+.pc-face::after,.world-face::after,.world-front.has-img::after,.pc-front::after,.album-card.has-img::after{pointer-events:none}
