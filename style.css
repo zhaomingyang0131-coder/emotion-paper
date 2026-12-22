@@ -906,7 +906,7 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
   font-style:normal;
   background:var(--irid);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:irid-shine 3.2s ease-in-out infinite;
+  animation:irid-shine 9s ease-in-out infinite;
 }
 
 /* 主按钮流光渐变（深字保对比度） */
@@ -914,7 +914,7 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
   background:var(--irid-soft);background-size:220% 100%;
   border:1px solid #e8a9c4;color:#5b2a3f;font-weight:700;
   box-shadow:0 12px 26px #c97b943d,inset 0 1px 0 #ffffff90;
-  animation:irid-shine 3.2s ease-in-out infinite;min-height:48px;
+  animation:irid-shine 9s ease-in-out infinite;min-height:48px;
 }
 .primary-button:hover{background:var(--irid-soft);background-size:220% 100%;border-color:#d98aa8;filter:brightness(1.04)}
 
@@ -922,16 +922,17 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
 .pc-face::after,.world-face::after{
   content:"";position:absolute;inset:9px;border-radius:12px;pointer-events:none;z-index:4;
   border:1.5px solid transparent;
-  background:linear-gradient(transparent,transparent) padding-box,var(--irid) border-box;
-  background-size:auto,220% 100%;
-  animation:irid-shine 3.2s ease-in-out infinite;opacity:.85;
+  background:var(--irid);background-size:220% 100%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:irid-shine 9s ease-in-out infinite;opacity:.85;
 }
-.world-front.has-img::after{inset:0;border:0;background:linear-gradient(180deg,#37304d38,transparent 32%,transparent 42%,#37304dd9);animation:none;opacity:1}
+.world-front.has-img::after{inset:0;border:0;background:linear-gradient(180deg,#37304d38,transparent 32%,transparent 42%,#37304dd9);animation:none;opacity:1;-webkit-mask:none;mask:none}
 
 /* 入口卡片 / 拼贴纸片流光边（hover 时流动） */
 .choice-card,.play-block{border:1.5px solid transparent;
   background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--irid-soft) border-box;
-  background-size:auto,220% 100%;animation:irid-shine 5s ease-in-out infinite}
+  background-size:auto,220% 100%;animation:irid-shine 9s ease-in-out infinite}
 
 /* 印章流光底 */
 .pc-stamp,.world-sticker{
@@ -947,20 +948,20 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
 /* 贴纸流光边 / 托盘 */
 .sticker-slot{border:1.5px solid transparent;
   background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--irid-soft) border-box;
-  background-size:auto,220% 100%;animation:irid-shine 5s ease-in-out infinite}
+  background-size:auto,220% 100%;animation:irid-shine 9s ease-in-out infinite}
 .sticker{filter:drop-shadow(0 3px 5px #c97b9440)}
 
 /* 胶带流光半透明 */
 .paper-tape,.world-tape,.world-direct-tape{
   background:linear-gradient(100deg,#f4a7c388,#a8d8f0aa,#e3d7ff99,#f4a7c388);
-  background-size:220% 100%;animation:irid-shine 4s ease-in-out infinite;
+  background-size:220% 100%;animation:irid-shine 9s ease-in-out infinite;
   border-left:2px dashed #ffffff88;border-right:2px dashed #ffffff88;opacity:.95;
 }
 .note-tape{background:linear-gradient(100deg,#fbdce5cc,#d6f0f7cc,#e8edffcc);border-color:#e8a9c4}
 
 /* 品牌图标 / 眉题线流光 */
-.brand-icon{background:var(--irid-soft);background-size:220% 100%;color:#5b2a3f;animation:irid-shine 3.2s ease-in-out infinite}
-.eyebrow span,.actions-heading span{background:var(--irid-soft);background-size:220% 100%;height:2px;border-radius:2px;animation:irid-shine 3.2s ease-in-out infinite}
+.brand-icon{background:var(--irid-soft);background-size:220% 100%;color:#5b2a3f;animation:irid-shine 9s ease-in-out infinite}
+.eyebrow span,.actions-heading span{background:var(--irid-soft);background-size:220% 100%;height:2px;border-radius:2px;animation:irid-shine 9s ease-in-out infinite}
 
 @media (prefers-reduced-motion:reduce){
   .hero-copy h1 em,.view-heading h1 em,.primary-button,.pc-face::after,.world-face::after,
