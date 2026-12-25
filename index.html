@@ -11,7 +11,7 @@
   <script src="world-data.js" defer></script>
   <script src="steps-data.js" defer></script>
   <script src="script.js" defer></script>
-  <script src="gl-quiet.js" defer></script>
+  <script src="faraway.js" defer></script>
 </head>
 <body>
   <div class="page">
@@ -26,7 +26,7 @@
         <button type="button" data-go="reflect">认识自己</button>
         <button type="button" data-go="step">面对一点点</button>
         <button type="button" data-go="world">看世界</button>
-        <button type="button" data-go="quiet">安静角落</button>
+        <button type="button" data-go="far">去远方</button>
       </nav>
     </header>
 
@@ -60,7 +60,7 @@
             <button type="button" class="choice-card choice-reflect" data-go="reflect"><span class="choice-icon" aria-hidden="true">☼</span><span class="choice-body"><strong>慢慢认识自己</strong><small>把混在一起的想法分开看看。</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
             <button type="button" class="choice-card choice-step" data-go="step"><span class="choice-icon" aria-hidden="true">↗</span><span class="choice-body"><strong>面对一点点</strong><small>如果愿意，从一小步开始。</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
             <button type="button" class="choice-card choice-world" data-go="world"><span class="choice-icon" aria-hidden="true">✦</span><span class="choice-body"><strong>看世界</strong><small>一次只给你一件新奇的小事。</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" class="choice-card choice-quiet" data-go="quiet"><span class="choice-icon" aria-hidden="true">♡</span><span class="choice-body"><strong>安静角落</strong><small>捏捏脆皮、看烛光，什么都不用完成。</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="choice-card choice-quiet" data-go="far"><span class="choice-icon" aria-hidden="true">◎</span><span class="choice-body"><strong>去远方</strong><small>听陌生城市的电台，偷看窗外，抽一段人生。</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
           </div>
         </div>
       </section>
@@ -221,44 +221,36 @@
         <div class="view-actions"><button type="button" class="secondary-button" data-go="home">先到这里，回到首页</button><button type="button" class="text-button" data-go="paper">想写下来 <span aria-hidden="true">↗</span></button></div>
       </section>
 
-      <section class="view inner-view quiet-view" id="quiet-view" data-view="quiet" aria-labelledby="quiet-title" hidden>
-        <div class="view-heading"><p class="section-kicker">A QUIET CORNER</p><h1 id="quiet-title" tabindex="-1">安静<em>角落。</em></h1><p>纯放松，没有计数，也没有要完成的事。</p></div>
-        <div class="play-block"><h2>脆皮捏捏</h2><p>按住桃子捏一捏，脆皮会咔嚓响，松手它慢慢弹回来。</p>
-          <div class="squish-stage"><div class="squish" id="squish" role="button" tabindex="0" aria-label="脆皮捏捏桃子，按住捏一捏">
-            <svg viewBox="0 0 220 210" aria-hidden="true"><defs>
-              <radialGradient id="peach-g" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffe3c2"/><stop offset="45%" stop-color="#f7d1c8"/><stop offset="78%" stop-color="#f4b8c8"/><stop offset="100%" stop-color="#e5a9bc"/></radialGradient>
-              <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8fe3b0"/><stop offset="100%" stop-color="#3fae72"/></linearGradient>
-            </defs>
-            <path d="M112 34 C96 12 70 6 52 14 C60 34 84 46 108 42 Z" fill="url(#leaf-g)"/>
-            <path d="M112 38 C112 26 118 16 128 10" stroke="#8a5a3b" stroke-width="7" stroke-linecap="round" fill="none"/>
-            <path class="peach-body" d="M110 52 C96 34 62 34 46 58 C28 85 34 132 58 162 C78 187 98 196 110 188 C122 196 142 187 162 162 C186 132 192 85 174 58 C158 34 124 34 110 52 Z" fill="url(#peach-g)"/>
-            <path d="M110 54 C102 92 102 142 110 186" stroke="#d98aa0" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
-            <ellipse cx="76" cy="82" rx="26" ry="15" fill="#ffffff" opacity=".55" transform="rotate(-24 76 82)"/>
-            <circle cx="88" cy="122" r="5" fill="#7a4a5a"/><circle cx="134" cy="122" r="5" fill="#7a4a5a"/>
-            <path d="M102 140 Q111 148 120 140" stroke="#7a4a5a" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <ellipse cx="72" cy="138" rx="11" ry="6" fill="#f6c3d2" opacity=".65"/><ellipse cx="150" cy="138" rx="11" ry="6" fill="#f6c3d2" opacity=".65"/>
-            <g class="squish-cracks" stroke="#d69aab" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0">
-              <path d="M60 96 l14 8 l-8 10 l16 6"/><path d="M158 92 l-13 9 l9 9 l-15 7"/><path d="M96 66 l8 12 l-10 8"/>
-            </g></svg>
-          </div><div class="squish-shadow" aria-hidden="true"></div></div>
-          <button type="button" class="quiet-button squish-mute" id="squish-mute" aria-pressed="false">静音</button>
-        </div>
-        <div class="play-block"><h2>烛光</h2><p>手指靠近火焰它会躲；点一下吹灭，再点点亮。</p>
-          <div class="candle-stage" id="candle-stage" role="button" tabindex="0" aria-label="蜡烛，点一下吹灭或点亮"><div class="candle-body"></div><div class="flame" id="flame"></div><div class="smoke" id="smoke"></div></div>
-        </div>
-        <div class="play-block"><h2>雨窗 <span aria-hidden="true">☂</span></h2><p>窗上起了雾，手指划一划，看看外面。雾会慢慢回来。</p>
-          <div class="rain-window" id="rain-window"><div class="rain-city" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="rain-moon"></span></div><canvas id="fog-canvas" aria-label="雨窗雾面，用手指划开"></canvas></div><p class="photo-credit">照片 Pew Nguyen · Pexels</p>
-        </div>
-        <div class="play-block"><h2>星星罐子 <span aria-hidden="true">✦</span></h2><p>点一点夜空，星星就亮一颗。想点多少点多少。</p>
-          <div class="star-jar" id="star-jar" role="button" tabindex="0" aria-label="星星罐子，点一下亮一颗星"><span class="jar-lid" aria-hidden="true"></span><span class="jar-hint" aria-hidden="true">点一点</span></div><p class="photo-credit">照片 Felix Mittermeier · Pexels</p>
-        </div>
-        <div class="play-block"><h2>小水塘 <span aria-hidden="true">♡</span></h2><p>点一下水面，涟漪会一圈圈散开，荷叶也会晃。</p>
-          <div class="pond" id="pond" role="button" tabindex="0" aria-label="小水塘，点一下起涟漪"><span class="lily lily-a" aria-hidden="true"></span><span class="lily lily-b" aria-hidden="true"></span><span class="pond-fish" aria-hidden="true"></span></div><p class="photo-credit">照片 宇 梁 · Pexels</p>
-        </div>
-        <div class="play-block"><h2>风铃 <span aria-hidden="true">♪</span></h2><p>划过或点一点管子，它会轻轻响。也可以静音，只看它晃。</p>
-          <div class="chime" id="chime" aria-label="风铃"></div>
-          <button type="button" class="quiet-button chime-mute" id="chime-mute" aria-pressed="false">静音</button>
-        </div>
+      <section class="view inner-view far-view" id="far-view" data-view="far" aria-labelledby="far-title" hidden>
+        <div class="view-heading"><p class="section-kicker">GO FAR AWAY</p><h1 id="far-title" tabindex="-1">去<em>远方。</em></h1><p>不用出门，也能听见别的城市正在发生什么。</p></div>
+        <nav class="far-tabs" aria-label="去远方三个板块"><button type="button" data-tab="radio" class="on">地球电台</button><button type="button" data-tab="window">偷看窗外</button><button type="button" data-tab="life">人生盲盒</button></nav>
+
+        <div class="far-sec on" id="far-radio"><div class="far-panel" id="far-radioPanel">
+          <h2>地球电台</h2><p class="far-hint">拖动地球转一转，点亮着的城市，或者点下面的城市名，听那里此刻正在播的真实电台。听不懂的语言，正是远方的声音。</p>
+          <div class="far-sky"><img class="stars" id="far-starBg" alt=""><canvas id="far-globe" width="640" height="640" aria-label="可拖拽的地球"></canvas><div class="cap">拖动旋转 · 点光点选台 · 昼夜按真实太阳位置</div></div>
+          <div class="far-now"><img id="far-cityImg" alt="城市照片"><div class="info"><h3 id="far-cityName"></h3><p><span class="far-clock" id="far-cityClock"></span> · <span id="far-stationName"></span></p><p id="far-cityDesc"></p><div class="far-eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+          <div class="far-row" style="margin-top:16px"><button type="button" class="far-btn far-grow" id="far-playBtn">▶ 听这一台</button><button type="button" class="far-btn ghost" id="far-nextBtn">换一座城市</button></div>
+          <div class="far-status" id="far-radioStatus" role="status"></div>
+          <div class="far-chips" id="far-cityChips"></div>
+          <p class="far-meta" style="margin-top:14px">20 座城市、18 种语言，直播流来自各电台公开 stream（经 radio-browser.info 目录核对并逐个实测）。网络不同可能播不出，播不出就换一座城市。</p>
+        </div></div>
+
+        <div class="far-sec" id="far-window"><div class="far-panel">
+          <h2>偷看窗外</h2><p class="far-hint">拉开窗帘，看一个陌生人此刻的窗外。光线会跟着他那边的时辰走。拉上，再拉开，就是另一扇窗。</p>
+          <div class="far-win" id="far-win"><img class="far-view-img" id="far-winImg" alt="窗外风景"><div class="far-flare"></div><div class="far-mullion"></div><div class="far-glass"></div><div class="far-fog"></div><div class="far-curtain fl"></div><div class="far-curtain fr"></div><div class="far-valance"></div></div>
+          <div class="far-quote"><p id="far-winQuote">窗帘后面，是别人正在过的日子。</p><div class="who" id="far-winWho"></div></div>
+          <div class="far-row" style="margin-top:16px"><button type="button" class="far-btn far-grow" id="far-curtainBtn">拉开窗帘</button><button type="button" class="far-btn ghost" id="far-winNext">换一扇窗</button></div>
+        </div></div>
+
+        <div class="far-sec" id="far-life"><div class="far-panel">
+          <h2>人生盲盒</h2><p class="far-hint">抽一张，获得一个随机身份过一天。他的时间表是真的按当地此刻在走。</p>
+          <div class="far-stage"><div class="far-deck" id="far-deck"><div class="far-back"></div><div class="far-back"></div><div class="far-back"></div></div>
+          <article class="far-card" id="far-lifeCard"><div class="far-photo"><img id="far-lifeImg" alt="身份照片"><div class="far-ttl"><h3 id="far-lifeTitle"></h3><p id="far-lifeSub"></p></div></div>
+          <div class="far-body"><div class="far-nowdo" id="far-lifeNow"></div><p class="far-intro" id="far-lifeIntro"></p><ul class="far-sched" id="far-lifeSched"></ul><div class="far-voice" id="far-lifeVoice"></div></div></article></div>
+          <div class="far-row" style="margin-top:16px"><button type="button" class="far-btn far-grow" id="far-drawBtn">抽一张人生卡</button></div>
+          <p class="far-meta" style="margin-top:12px">共 16 个身份，照片为真实场景照；人物、时间表与心里话为虚构原型文案。</p>
+        </div></div>
+        <p class="far-src">照片来源：Wikimedia Commons 真实照片与站内已有风景照；地球纹理为 Solar System Scope 地表图（Wikimedia Commons）。电台为各电台公开直播流。窗主人与人生卡人物为虚构原型文案。</p>
         <div class="view-actions"><button type="button" class="secondary-button" data-go="home">回到首页</button></div>
       </section>
 
