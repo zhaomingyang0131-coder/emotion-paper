@@ -918,7 +918,7 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
 }
 .primary-button:hover{background:var(--irid-soft);background-size:220% 100%;border-color:#d98aa8;filter:brightness(1.04)}
 
-/* 明信片 / 看世界卡流光细边（内圈 inset 线，不挡内容） */
+/* 明信片 / 看世界卡流光细边：mask 镂空只留边框环，卡面不罩流光（2026-12-22 修复整片罩色淡字） */
 .pc-face::after,.world-face::after{
   content:"";position:absolute;inset:9px;border-radius:12px;pointer-events:none;z-index:4;
   border:1.5px solid transparent;
@@ -971,3 +971,8 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
 
 /* 点击安全：装饰伪元素永不拦截点击（2026-12-22 点不动排查加固） */
 .pc-face::after,.world-face::after,.world-front.has-img::after,.pc-front::after,.album-card.has-img::after{pointer-events:none}
+
+/* ===== 交作业自检修复（2026-12-25） =====
+   强调色加深保小字对比度>=4.5（原 #c05a78 对底 4.09 不达标）；小按钮触控>=44px。 */
+:root{--accent:#ad4a68;--coral-deep:#ad4a68}
+.secondary-button,.text-button,.quiet-button,.expand-button,.delete-recording,.restart{min-height:44px}
