@@ -976,3 +976,8 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
    强调色加深保小字对比度>=4.5（原 #c05a78 对底 4.09 不达标）；小按钮触控>=44px。 */
 :root{--accent:#ad4a68;--coral-deep:#ad4a68}
 .secondary-button,.text-button,.quiet-button,.expand-button,.delete-recording,.restart{min-height:44px}
+
+/* ===== 刮刮卡 logo（2026-12-25 用户选定，旧绿色图标完全摒弃） ===== */
+.brand{min-height:44px}
+.brand-icon{width:46px;height:40px;background:none;box-shadow:none;animation:none;transform:rotate(-3deg);border-radius:10px;pointer-events:none}
+.brand-icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px #c05a7833)}
