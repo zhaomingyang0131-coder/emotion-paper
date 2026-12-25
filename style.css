@@ -981,3 +981,95 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
 .brand{min-height:44px}
 .brand-icon{width:46px;height:40px;background:none;box-shadow:none;animation:none;transform:rotate(-3deg);border-radius:10px;pointer-events:none}
 .brand-icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px #c05a7833)}
+
+/* 去远方（替换安静角落） */
+
+@keyframes farflow{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.far-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:sticky;top:10px;z-index:50;background:#fffdf8e8;backdrop-filter:blur(14px);border:1px solid #f0d7e0;border-radius:18px;padding:6px;box-shadow:0 14px 34px #b44f6e1c}
+.far-tabs button{border:0;background:transparent;border-radius:13px;padding:12px 4px;font-size:15px;font-weight:700;color:#6b6486;cursor:pointer;min-height:48px}
+.far-tabs button.on{background:linear-gradient(110deg,#fbdce5,#d6f0f7);color:#5b2a3f;box-shadow:inset 0 0 0 1px #eec3d2}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.far-panel{background:#fffdf8;border-radius:26px;padding:20px 18px;box-shadow:0 22px 50px #b44f6e1a;position:relative;overflow:hidden}
+.far-panel:before{content:"";position:absolute;inset:8px;border-radius:20px;border:1.5px solid transparent;background:linear-gradient(#fffdf8,#fffdf8) padding-box,linear-gradient(115deg,#f4a7c3,#a8d8f0,#e3d7ff,#f4a7c3) border-box;background-size:100% 100%,220% 100%;animation:farflow 9s ease-in-out infinite;pointer-events:none}
+.far-panel>*{position:relative;z-index:1}
+.far-btn{border:0;cursor:pointer;min-height:50px;padding:13px 24px;border-radius:999px;font-size:16px;font-weight:700;color:#5b2a3f;background:linear-gradient(105deg,#f6c3d9,#fbdce5 35%,#bfe0f2 70%,#e3d7ff);background-size:220% 100%;animation:farflow 9s ease-in-out infinite;box-shadow:0 12px 26px #b44f6e2b}
+.far-btn:active{transform:scale(.97)}.far-btn.ghost{background:#fff;box-shadow:inset 0 0 0 1.5px #eec3d2;animation:none;color:#6b6486}
+.far-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.far-grow{flex:1}
+.far-meta{font-size:13px;color:#8a84a3;line-height:1.7}
+.far-src{font-size:11.5px;color:#a39bb8;line-height:1.8;margin-top:22px;word-break:break-all}
+/* radio */
+.far-sky{border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(420px 300px at 50% 38%,#2b3a67,#10182f 72%);box-shadow:inset 0 0 80px #0009,0 18px 40px #10182f33}
+.far-sky img.stars{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:screen}
+#far-globe{display:block;width:min(88vw,380px);height:min(88vw,380px);margin:8px auto 2px;touch-action:none;cursor:grab}
+#far-globe:active{cursor:grabbing}
+.far-sky .cap{text-align:center;color:#dbe7ff;font-size:13px;padding:0 14px 14px;letter-spacing:.08em}
+.far-now{display:flex;gap:14px;margin-top:16px;align-items:stretch}
+.far-now img{width:104px;height:104px;object-fit:cover;border-radius:18px;box-shadow:0 12px 26px #37304d26}
+.far-now .info{flex:1;min-width:0}.far-now h3{margin:2px 0 4px;font-size:21px}.far-now p{margin:0;color:#6b6486;font-size:14px;line-height:1.65}
+.far-clock{font-variant-numeric:tabular-nums;font-weight:800;color:#9a5b74}
+.far-eq{display:flex;gap:3px;align-items:flex-end;height:18px;margin-top:8px}
+.far-eq i{width:4px;border-radius:2px;background:linear-gradient(#f4a7c3,#7fb8dd);height:5px}
+.far-playing .far-eq i{animation:eq 1s ease-in-out infinite}.far-eq i:nth-child(2){animation-delay:.15s}.far-eq i:nth-child(3){animation-delay:.3s}.far-eq i:nth-child(4){animation-delay:.45s}.far-eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+.far-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.far-chips button{border:1.5px solid #f0d7e0;background:#fff;border-radius:14px;padding:9px 2px;font-size:14px;font-weight:700;color:#6b6486;cursor:pointer;min-height:46px}
+.far-chips button.on{background:linear-gradient(115deg,#fbdce5,#d6f0f7);color:#5b2a3f;border-color:#e8a7bd}
+.far-status{margin-top:12px;font-size:14px;color:#9a5b74;min-height:22px;line-height:1.6}
+/* window */
+.far-win{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;max-height:560px;width:100%;background:#1c2438;box-shadow:0 26px 54px #37304d33,inset 0 0 0 10px #f7efe4,inset 0 0 0 12px #d9c7ae}
+.far-win img.far-view-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.12) translate(-1.5%,1%)}to{transform:scale(1.24) translate(1.5%,-1.5%)}}
+.far-win .far-mullion{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 5px),#f7efe4 calc(50% - 5px),#e6d7bf 50%,#f7efe4 calc(50% + 5px),transparent calc(50% + 5px)),linear-gradient(0deg,transparent calc(62% - 4px),#f7efe4 calc(62% - 4px),#e6d7bf 62%,#f7efe4 calc(62% + 4px),transparent calc(62% + 4px));box-shadow:inset 0 0 60px #0005;pointer-events:none;z-index:3}
+.far-win .far-glass{position:absolute;inset:0;background:linear-gradient(118deg,#ffffff38 0%,transparent 32%),linear-gradient(0deg,#ffffff2e,transparent 26%);backdrop-filter:none;pointer-events:none;z-index:4}
+.far-win .far-fog{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(0deg,#ffffff55,transparent);filter:blur(6px);z-index:4;pointer-events:none}
+.far-curtain{position:absolute;top:0;bottom:0;width:54%;z-index:5;transition:transform 1.6s cubic-bezier(.22,.9,.24,1);background:repeating-linear-gradient(90deg,#8e3b57 0 10px,#b44f6e 10px 22px,#d98aa5 22px 30px,#a14563 30px 42px);box-shadow:inset -30px 0 44px #0006,inset 18px 0 30px #fff3}
+.far-curtain:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#00000038,transparent 34%,#ffffff22 72%,transparent)}
+.far-curtain.fl{left:0;border-radius:0 0 46% 0/0 0 12% 0;transform-origin:left}
+.far-curtain.fr{right:0;border-radius:0 0 0 46%/0 0 0 12%;transform-origin:right;box-shadow:inset 30px 0 44px #0006,inset -18px 0 30px #fff3}
+.far-win.open .far-curtain.fl{transform:translateX(-88%) skewY(2deg) scaleX(.72)}
+.far-win.open .far-curtain.fr{transform:translateX(88%) skewY(-2deg) scaleX(.72)}
+.far-win .far-flare{position:absolute;inset:0;background:radial-gradient(420px 300px at 50% 42%,#fff8e6cc,transparent 65%);opacity:0;transition:opacity 1.4s;z-index:2;pointer-events:none}
+.far-win.open .flare{opacity:.75}
+.far-valance{position:absolute;top:0;left:0;right:0;height:44px;z-index:6;background:repeating-linear-gradient(90deg,#8e3b57 0 12px,#c05a78 12px 26px,#e0a0b6 26px 34px,#a14563 34px 48px);border-radius:0 0 50% 50%/0 0 22px 22px;box-shadow:0 12px 22px #0005}
+.far-quote{margin-top:16px;background:linear-gradient(120deg,#fdf3f6,#eef6fb);border-radius:18px;padding:16px}
+.far-quote p{margin:0;font-size:17px;line-height:1.8}.far-quote .who{margin-top:8px;font-size:13px;color:#8a84a3}
+/* blind box */
+.far-stage{perspective:1100px;padding:10px 0 4px}
+.far-deck{position:relative;height:300px}
+.far-deck .far-back{position:absolute;left:50%;top:8px;width:196px;height:278px;margin-left:-98px;border-radius:20px;overflow:hidden;box-shadow:0 24px 44px #37304d33;transition:transform .55s cubic-bezier(.2,.9,.3,1.2);background-size:cover;background-position:center}
+.far-deck .far-back:after{content:"人生盲盒";position:absolute;inset:auto 0 0;padding:34px 0 16px;text-align:center;color:#fff;font-weight:800;letter-spacing:.42em;text-indent:.42em;background:linear-gradient(transparent,#37304dcc)}
+.far-deck .far-back:nth-child(1){transform:rotate(-7deg) translateX(-26px)}
+.far-deck .far-back:nth-child(2){transform:rotate(5deg) translateX(26px)}
+.far-deck .far-back:nth-child(3){transform:rotate(-1deg)}
+.far-deck.shuffle .back:nth-child(1){transform:rotate(-16deg) translate(-74px,-14px)}
+.far-deck.shuffle .back:nth-child(2){transform:rotate(15deg) translate(74px,-10px)}
+.far-deck.shuffle .back:nth-child(3){transform:rotate(2deg) translateY(-26px) scale(1.04)}
+.far-card{display:none;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 28px 56px #37304d2e;position:relative}
+.far-card.show{display:block;animation:flip .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes flip{from{transform:rotateY(88deg) scale(.92);opacity:.4}to{transform:none;opacity:1}}
+.far-card:before{content:"";position:absolute;inset:0;border-radius:24px;padding:3px;background:linear-gradient(115deg,#f4a7c3,#a8d8f0,#e3d7ff,#f6e27a,#f4a7c3);background-size:220% 100%;animation:farflow 9s ease-in-out infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.far-card .far-photo{position:relative;height:238px}.far-card .far-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.far-card .far-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#241d38d9,transparent 58%),linear-gradient(115deg,#ffffff2b,transparent 40%)}
+.far-card .far-ttl{position:absolute;left:18px;right:18px;bottom:14px;color:#fff;z-index:2}
+.far-card .far-ttl h3{margin:0;font-size:27px;text-shadow:0 3px 14px #0009}.far-card .far-ttl p{margin:4px 0 0;font-size:14px;opacity:.92}
+.far-card .far-body{padding:16px 18px 18px}
+.far-nowdo{background:linear-gradient(120deg,#fdf3f6,#eef6fb);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.7}
+.far-sched{margin:14px 0 0;padding:0;list-style:none}
+.far-sched li{display:flex;gap:12px;padding:8px 10px;border-radius:10px;color:#6b6486;font-size:14.5px;line-height:1.55}
+.far-sched li b{font-variant-numeric:tabular-nums;color:#9a5b74;min-width:46px}
+.far-sched li.cur{background:#fdf0f4;color:#37304d;font-weight:700;box-shadow:inset 0 0 0 1px #f0c9d8}
+.far-voice{margin-top:14px;border-left:3px solid #e8a7bd;padding:2px 0 2px 12px;color:#5b5478;line-height:1.8;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.far-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:sticky;top:10px;z-index:50;background:#fffdf8e8;backdrop-filter:blur(14px);border:1px solid #f0d7e0;border-radius:18px;padding:6px;box-shadow:0 14px 34px #b44f6e1c;margin-bottom:18px}
+.far-tabs button{border:0;background:transparent;border-radius:13px;padding:12px 4px;font-size:15px;font-weight:700;color:#6b6486;cursor:pointer;min-height:48px}
+.far-tabs button.on{background:linear-gradient(110deg,#fbdce5,#d6f0f7);color:#5b2a3f;box-shadow:inset 0 0 0 1px #eec3d2}
+.far-sec{display:none}.far-sec.on{display:block;animation:far-rise .5s ease both}
+@keyframes far-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes farflow{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.far-panel h2{font-size:23px;margin:2px 0 6px}
+.far-intro{margin:14px 0 0;color:#5b5478;line-height:1.85;font-size:15px}
+.far-win[data-light="night"] img.far-view-img{filter:brightness(.62) saturate(.9)}
+.far-win[data-light="dusk"] img.far-view-img{filter:brightness(.88) sepia(.28) saturate(1.15)}
+.far-chips{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.far-chips{grid-template-columns:repeat(3,1fr)}.far-now img{width:84px;height:84px}}
