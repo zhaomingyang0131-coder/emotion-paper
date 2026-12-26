@@ -1172,3 +1172,44 @@ footer{display:none}
 @media (prefers-reduced-motion:reduce){.cookie-half,.fortune{transition:none}.cookie-crumb{display:none}}
 /* 首页入口与底部五导航对应：写心事/看世界/去远方/自己 2×2 */
 .home-choices .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ===== 逐页贴合手机（2026-12-26）：去顶部大空白、宽度贴合视口 ===== */
+main{padding:2px 16px calc(92px + env(safe-area-inset-bottom))}
+.view{width:100%;max-width:100%}
+.inner-view{max-width:100%;padding:10px 0 6px}
+.view-heading{margin-bottom:14px}
+.view-heading h1{margin:5px 0 6px;line-height:1.3}
+.section-kicker{line-height:1.4}
+.home-view{padding-top:6px}
+.home-hero{min-height:0}
+.hero-copy{padding:12px 2px 2px}
+.hero-copy h1{margin:8px 0 10px;line-height:1.35}
+.hero-actions{margin-top:16px}
+.hero-art{min-height:0;padding:14px 0 4px}
+.postcard{width:100%}
+.home-choices{padding-top:18px}
+.choice-grid{margin-top:14px}
+.choice-card{min-height:122px;padding:16px}
+.choice-body{margin-top:12px}
+.intro .eyebrow{margin:4px 0 8px}
+.paper-ritual{margin:16px auto 2px;gap:18px}
+.workspace{margin-top:4px}
+.paper-tools{width:100%;margin-top:10px}
+.scene{padding:16px 2px 8px}
+.paper{height:min(420px,52dvh)}
+.voice-panel{width:100%;margin-top:14px}
+.actions{margin-top:14px}
+.draw-modes{margin-bottom:12px}
+.mode-panel{padding:18px 12px 6px;margin-bottom:12px}
+.world-moods{margin-bottom:14px}
+.world-card-wrap{max-width:100%}
+.view-actions{margin-top:18px}
+.far-panel{padding:16px 14px}
+.far-tabs{margin-bottom:12px}
+#far-globe{width:min(100%,340px);height:auto;aspect-ratio:1}
+.far-win{max-height:58dvh}
+.far-deck{height:min(300px,44dvh)}
+.reflection-form,.step-panel{padding:20px 16px}
+.play-block{margin-top:16px;padding:18px 16px}
+.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+img,canvas,video{max-width:100%}
+@media(max-width:360px){.choice-grid{grid-template-columns:1fr 1fr}.choice-card{min-height:112px;padding:13px}}
