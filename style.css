@@ -1184,3 +1184,39 @@ body{background-color:#fdf3f6!important;width:100%;max-width:100%;overflow-x:hid
 main{width:100%;overflow-x:hidden;background:transparent}
 .view{width:100%;max-width:100%;overflow-x:clip;background:transparent}
 .topbar{background:#fdf3f6f2}
+
+/* ===== 明信片正面不显修复 v9（2026-12-26）=====
+   真机症状：白色卡面透出镜像背面反字、正面照片不显。
+   根因：iOS Safari 上 backface-visibility 被面上的 overflow:hidden +
+   ::after 的 mask 镂空动画（流光细边）打失效，背面（DOM 靠后、rotateY(180deg)）
+   直接盖在正面上，文字镜像透出、照片被白底遮住。
+   修法三层兜底：
+   1) 面去掉 overflow:hidden（圆角改由图片/装饰自身承担），::after 去掉 mask 改普通细边；
+   2) 正反面 translateZ(1px) 分开平面，front z-index 高于 back；
+   3) visibility 按 is-flipped 切换（JS 已按角度同步该类），延迟 .2s 对齐翻转中点，
+      即使 backface 再次失效，背面也不会透出。 */
+.pc-inner,.world-inner{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.pc-face,.world-face{overflow:visible;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  transition:visibility 0s linear .2s}
+.pc-front,.world-front{z-index:2;visibility:visible;
+  -webkit-transform:rotateY(0deg) translateZ(1px);transform:rotateY(0deg) translateZ(1px)}
+.pc-back,.world-back{z-index:1;visibility:hidden;
+  -webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px)}
+.postcard.is-flipped .pc-front,.world-card.is-flipped .world-front{z-index:1;visibility:hidden}
+.postcard.is-flipped .pc-back,.world-card.is-flipped .world-back{z-index:2;visibility:visible}
+/* 图片自身带圆角并铺满正面，不再依赖面 overflow 裁切 */
+.pc-img,.world-img{display:block;border-radius:inherit;opacity:1;z-index:0}
+.pc-front{border-radius:16px}.world-front{border-radius:20px}
+.pc-front .pc-caption{z-index:2}
+.world-front .world-deco{border-radius:inherit}
+.world-kind,.world-sticker,.world-front-bottom{z-index:3}
+/* ::after 去 mask/动画：正面恢复底部渐变罩，背面普通粉色细边 */
+.pc-face::after,.world-face::after{-webkit-mask:none;mask:none;animation:none;opacity:1}
+.pc-front::after{content:"";position:absolute;inset:0;border:0;border-radius:inherit;z-index:1;
+  background:linear-gradient(180deg,transparent 45%,#37304db8);pointer-events:none}
+.pc-back::after,.world-back::after{content:"";position:absolute;inset:9px;border-radius:12px;z-index:4;
+  border:1.5px solid #e8a9c4;background:none;pointer-events:none}
+.world-front.has-img::after{inset:0;border:0;border-radius:inherit;z-index:1;
+  background:linear-gradient(180deg,#37304d38,transparent 32%,transparent 42%,#37304dd9)}
+.world-front:not(.has-img)::after{content:"";position:absolute;inset:9px;border-radius:12px;z-index:4;
+  border:1.5px solid #e8a9c4;background:none;pointer-events:none}
