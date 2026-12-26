@@ -112,12 +112,15 @@ function showView(name) {
     if (window.speechSynthesis) window.speechSynthesis.cancel();
   }
   views.forEach((view) => { view.hidden = view.dataset.view !== name; });
+  const tabName = ["reflect", "step"].includes(name) ? "self" : name === "album" ? "world" : name;
   document.querySelectorAll(".site-nav [data-go]").forEach((button) => {
-    if (button.dataset.go === name) button.setAttribute("aria-current", "page");
+    if (button.dataset.go === tabName) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
   const heading = document.querySelector(`#${name}-view h1`);
   if (heading) heading.focus({ preventScroll: true });
+  const mainEl = document.querySelector("main");
+  if (mainEl) mainEl.scrollTo({ top: 0, behavior: "auto" });
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 
