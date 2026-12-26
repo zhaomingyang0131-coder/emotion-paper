@@ -1170,3 +1170,5 @@ footer{display:none}
 .cookie-sound{margin-top:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
   border-radius:999px;padding:8px 16px;font-size:13px;min-height:44px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.cookie-half,.fortune{transition:none}.cookie-crumb{display:none}}
+/* 首页入口与底部五导航对应：写心事/看世界/去远方/自己 2×2 */
+.home-choices .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
