@@ -47,7 +47,6 @@
               <button type="button" class="primary-button magnetic" data-go="paper">写下此刻的心事 <span aria-hidden="true">↗</span></button>
               <button type="button" class="chunky-button" data-go="world">看世界，抽一件小事</button>
             </div>
-            <p class="hero-privacy"><span aria-hidden="true">♧</span> 不需要账号，输入不会上传</p>
           </div>
           <div class="hero-art">
             <svg class="hero-doodle" viewBox="0 0 220 140" aria-hidden="true"><path d="M20 110 C 50 40, 80 130, 110 60 S 170 30, 196 84"/><path class="y" d="M178 22 l4 12 12 1 -10 8 3 12 -11-7 -10 7 3-12 -10-8 12-1z"/></svg>
@@ -159,8 +158,6 @@
           <p class="action-hint" id="action-hint">先写点什么，或者录下你的声音 <span aria-hidden="true">↑</span></p>
         </div>
       </section>
-
-      <p class="privacy"><span aria-hidden="true">♡</span> 文字和录音只停留在当前页面，不会上传或保存。刷新或关闭页面后将消失。</p>
       </section>
 
 
@@ -171,7 +168,7 @@
           <label class="reflection-item note-sun"><span class="note-tape" aria-hidden="true">✿</span><span class="note-doodle" aria-hidden="true">☼</span><span class="reflection-number">01</span><span class="reflection-label">这件事里，有我感兴趣的部分吗？<small>不知道也没关系。</small></span><textarea rows="3" maxlength="600" placeholder="可以留空。" spellcheck="false" autocomplete="off"></textarea></label>
           <label class="reflection-item note-mint"><span class="note-tape" aria-hidden="true">✺</span><span class="note-doodle" aria-hidden="true">✦</span><span class="reflection-number">02</span><span class="reflection-label">我已经会什么，还需要什么帮助？<small>不必现在就有答案。</small></span><textarea rows="3" maxlength="600" placeholder="可以留空。" spellcheck="false" autocomplete="off"></textarea></label>
           <label class="reflection-item note-grape"><span class="note-tape" aria-hidden="true">♡</span><span class="note-doodle" aria-hidden="true">☾</span><span class="reflection-number">03</span><span class="reflection-label">眼前要做的事情，有什么限制？<small>比如时间、精力或可用的支持。</small></span><textarea rows="3" maxlength="600" placeholder="可以留空。" spellcheck="false" autocomplete="off"></textarea></label>
-          <div class="form-footer"><p>只留在当前页面，刷新或关闭后会消失。</p><button type="reset" class="quiet-button">清空这些内容</button></div>
+          <div class="form-footer"><button type="reset" class="quiet-button">清空这些内容</button></div>
         </form>
         <div class="play-block play-stickers">
           <h2>贴纸板 <span aria-hidden="true">✿</span></h2><p>把贴纸拖到板子上，可以甩、可以揭。只是贴着玩，不记录什么。</p>
@@ -222,7 +219,6 @@
           <label class="own-step" for="own-step"><span>或者，写下你自己的下一步</span><small>只在当前页面显示，不上传；可以留空。</small></label>
           <textarea id="own-step" maxlength="300" rows="3" placeholder="不用着急想好。" spellcheck="false" autocomplete="off"></textarea>
           <button type="button" class="secondary-button own-ticket" id="own-ticket">把这一步做成票根</button>
-          <p class="step-reminder">没有计时、打卡或完成要求。想休息时也可以停下。</p>
         </div>
         <div class="view-actions"><button type="button" class="secondary-button" data-go="home">先到这里，回到首页</button><button type="button" class="text-button" data-go="paper">想写下来 <span aria-hidden="true">↗</span></button></div>
       </section>
@@ -238,7 +234,6 @@
           <div class="far-row" style="margin-top:16px"><button type="button" class="far-btn far-grow" id="far-playBtn">▶ 听这一台</button><button type="button" class="far-btn ghost" id="far-nextBtn">换一座城市</button></div>
           <div class="far-status" id="far-radioStatus" role="status"></div>
           <div class="far-chips" id="far-cityChips"></div>
-          <p class="far-meta" style="margin-top:14px">21 座城市、19 种语言，直播流来自各电台公开 stream（经 radio-browser.info 目录核对并逐个实测）。网络不同可能播不出，播不出就换一座城市。</p>
         </div></div>
 
         <div class="far-sec" id="far-window"><div class="far-panel">
@@ -255,7 +250,6 @@
           <div class="far-body"><div class="far-nowdo" id="far-lifeNow"></div><p class="far-intro" id="far-lifeIntro"></p><ul class="far-sched" id="far-lifeSched"></ul><div class="far-voice" id="far-lifeVoice"></div></div></article></div>
           <div class="far-row" style="margin-top:16px"><button type="button" class="far-btn far-grow" id="far-drawBtn">抽一张人生卡</button></div>
         </div></div>
-        <p class="far-src">照片来源：Wikimedia Commons 真实照片与站内已有风景照；地球纹理为 Solar System Scope 地表图（Wikimedia Commons）。电台为各电台公开直播流。</p>
         <div class="view-actions"><button type="button" class="secondary-button" data-go="home">回到首页</button></div>
       </section>
 
@@ -344,11 +338,10 @@
           <button type="button" class="secondary-button" data-go="album">我的明信片册</button>
           <button type="button" class="secondary-button" data-go="home">回到首页</button>
         </div>
-        <p class="view-note">收藏只留在本次打开的页面里，刷新就消失；想留住可以在明信片册里导出。</p>
       </section>
 
       <section class="view inner-view album-view" id="album-view" data-view="album" aria-labelledby="album-title" hidden>
-        <div class="view-heading"><p class="section-kicker">MY POSTCARDS</p><h1 id="album-title" tabindex="-1">我的<em>明信片册。</em></h1><p>收藏过的小事都在这里，只在本次打开时保留。</p></div>
+        <div class="view-heading"><p class="section-kicker">MY POSTCARDS</p><h1 id="album-title" tabindex="-1">我的<em>明信片册。</em></h1><p>收藏过的小事都在这里。</p></div>
         <div class="album-grid" id="album-grid"></div>
         <p class="album-empty" id="album-empty">还没有收藏。去看世界，遇见喜欢的就点♡。</p>
         <div class="view-actions">
@@ -359,7 +352,7 @@
       </section>
 
     </main>
-    <footer>TAKE YOUR TIME <span aria-hidden="true">✦</span> 输入只留在当前页面</footer>
+    <footer>TAKE YOUR TIME <span aria-hidden="true">✦</span></footer>
     <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
   </div>
   <dialog class="release-dialog" id="release-dialog" aria-labelledby="release-dialog-title" aria-describedby="release-dialog-description">

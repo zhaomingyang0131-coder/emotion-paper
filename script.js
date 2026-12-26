@@ -1143,9 +1143,7 @@ try { (() => {
     setLink(itemLink, item.link && item.link !== item.sourceUrl ? item.link : null);
     setLink(directSourceLink, item.sourceUrl);
     setLink(directItemLink, item.link && item.link !== item.sourceUrl ? item.link : null);
-    const note = item.isPrototypeCopy
-      ? "这是原型文案，不是转载。打开链接会访问外部网站。"
-      : "打开链接会访问外部网站。";
+    const note = "打开链接会访问外部网站。";
     noteEl.textContent = note;
     if (directNote) directNote.textContent = note;
     /* 封面：有图铺满；无图/加载失败落到按类型构图，绝不留破图 */
