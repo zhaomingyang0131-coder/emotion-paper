@@ -1033,7 +1033,7 @@ try { (() => {
 
 } catch (e) { console.warn('component layer init failed', e); }
 /* ---- 看世界：一次只给一件小事 + 明信片册（仅内存，零存储） ----
-   直接看：明信片翻面。刮刮卡/幸运饼干/扭蛋机：揭晓后直接显示内容本身，不再隔一层封面。 */
+   直接看：明信片翻面。刮刮卡/扭蛋机：揭晓后直接显示内容本身，不再隔一层封面。 */
 try { (() => {
   const items = Array.isArray(window.WORLD_ITEMS) ? window.WORLD_ITEMS : [];
   const card = document.querySelector("#world-card");
@@ -1236,12 +1236,11 @@ try { (() => {
     updateFav();
   });
 
-  /* 抽取方式：直接看=明信片翻面；刮刮卡/幸运饼干/扭蛋机=揭晓后直达内容面板 */
+  /* 抽取方式：直接看=明信片翻面；刮刮卡/扭蛋机=揭晓后直达内容面板 */
   const drawButtons = [...document.querySelectorAll(".mode-button[data-draw]")];
-  const cookiePanel = $("#cookie-panel"), gumballPanel = $("#gumball-panel");
+  const gumballPanel = $("#gumball-panel");
   const scratchSkip = $("#scratch-skip");
   const cardWrap = document.querySelector(".world-card-wrap");
-  const cookie = $("#cookie"), fortune = $("#fortune");
   const globe = $("#globe"), crank = $("#crank"), dropBall = $("#drop-ball");
   let drawMode = "direct", scratchCv = null;
   function burst(host, x, y) {
@@ -1361,7 +1360,6 @@ try { (() => {
   function applyDrawMode() {
     if (scratchSkip) scratchSkip.hidden = drawMode !== "scratch";
     if (drawMode === "scratch") { showDirect(); requestAnimationFrame(coatScratch); }
-    else if (drawMode === "cookie") { if (cookie) cookie.classList.remove("open"); if (fortune) fortune.textContent = ""; hideBoth(); }
     else if (drawMode === "gumball") { if (dropBall) dropBall.hidden = true; hideBoth(); }
     else showCard();
   }
@@ -1369,7 +1367,6 @@ try { (() => {
   function setDrawMode(next) {
     drawMode = next;
     drawButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.draw === next)));
-    if (cookiePanel) cookiePanel.hidden = next !== "cookie";
     if (gumballPanel) gumballPanel.hidden = next !== "gumball";
     if (next === "scratch") pickAndApply();
     else applyDrawMode();
@@ -1378,75 +1375,6 @@ try { (() => {
   if (scratchSkip) scratchSkip.addEventListener("click", () => {
     removeScratch(); showDirect(); scratchSkip.hidden = true;
   });
-  if (cookie) {
-    let soundOn = true, audioCtx = null;
-    const soundBtn = $("#cookie-sound");
-    if (soundBtn) soundBtn.addEventListener("click", () => {
-      soundOn = !soundOn;
-      soundBtn.textContent = soundOn ? "脆响：开" : "脆响：关";
-      soundBtn.setAttribute("aria-pressed", String(soundOn));
-    });
-    const crackSound = () => {
-      if (!soundOn) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const t0 = audioCtx.currentTime;
-        /* 三段短噪声脆响：掰开的咔嚓声 */
-        [0, 0.07, 0.15].forEach((off, i) => {
-          const dur = 0.09 - i * 0.02;
-          const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
-          const ch = buf.getChannelData(0);
-          for (let n = 0; n < ch.length; n++) ch[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / ch.length, 2.2);
-          const src = audioCtx.createBufferSource(); src.buffer = buf;
-          const bp = audioCtx.createBiquadFilter(); bp.type = "bandpass";
-          bp.frequency.value = 2100 - i * 450; bp.Q.value = 0.9;
-          const gain = audioCtx.createGain();
-          gain.gain.setValueAtTime(0.5 - i * 0.13, t0 + off);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + off + dur);
-          src.connect(bp); bp.connect(gain); gain.connect(audioCtx.destination);
-          src.start(t0 + off);
-        });
-      } catch (err) { /* 无音频也不挡路 */ }
-    };
-    const crumbs = () => {
-      if (!cookiePanel || !cookiePanel.animate) return;
-      const r = cookie.getBoundingClientRect(), pr = cookiePanel.getBoundingClientRect();
-      const cx = r.left - pr.left + r.width / 2, cy = r.top - pr.top + r.height / 2;
-      for (let i = 0; i < 28; i++) {
-        const c = document.createElement("i"); c.className = "cookie-crumb";
-        const s = 3 + Math.random() * 7;
-        c.style.width = s + "px"; c.style.height = s * 0.8 + "px";
-        c.style.left = cx + "px"; c.style.top = cy + "px";
-        cookiePanel.appendChild(c);
-        const dx = (Math.random() - 0.5) * 230, up = -(30 + Math.random() * 80), down = 90 + Math.random() * 70;
-        c.animate([
-          { transform: "translate(-50%,-50%) rotate(0)", opacity: 1 },
-          { transform: `translate(${dx * 0.6}px,${up}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: 0.42 },
-          { transform: `translate(${dx}px,${down}px) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 }
-        ], { duration: 750 + Math.random() * 450, easing: "cubic-bezier(.2,.7,.4,1)" });
-        setTimeout(() => c.remove(), 1250);
-      }
-    };
-    const crackCookie = () => {
-      if (cookie.classList.contains("open")) {
-        cookie.classList.remove("open");
-        if (fortune) fortune.textContent = "";
-        hideBoth();
-        return;
-      }
-      pick();
-      if (fortune && current) fortune.textContent = current.title;
-      crackSound();
-      cookie.classList.add("open");
-      crumbs();
-      showDirect(); /* 掰开后直接是内容本身 */
-      const r = cookie.getBoundingClientRect(), pr = cookiePanel.getBoundingClientRect();
-      burst(cookiePanel, r.left - pr.left + r.width / 2, r.top - pr.top + r.height / 2);
-    };
-    cookie.addEventListener("click", crackCookie);
-    cookie.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crackCookie(); } });
-  }
   if (globe && crank && dropBall) {
     /* ===== 物理扭蛋机：玻璃罩内彩蛋互相碰撞，掉出后弹跳滚停 ===== */
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
