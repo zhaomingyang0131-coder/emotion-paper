@@ -1090,7 +1090,7 @@ body{margin:0;overscroll-behavior:none}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;max-width:none;margin:0;padding:4px 18px calc(96px + env(safe-area-inset-bottom));scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
 footer{display:none}
-.app-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:70;display:flex;flex-wrap:nowrap;gap:2px;background:#fffdf8f5;backdrop-filter:blur(16px);border-top:1px solid #f0dbe4;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.app-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:70;display:flex;flex-wrap:nowrap;gap:2px;background:#fffdf8f5;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid #f0dbe4;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 .app-tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 4px;border-radius:16px;font-size:12px;min-height:56px;color:#8a84a3}
 .app-tabbar button i{font-style:normal;font-size:21px;line-height:1.25}
 .app-tabbar button[aria-current="page"]{color:#b44f6e;font-weight:700;background:linear-gradient(120deg,#fbdce5,#e3f2fa)}
