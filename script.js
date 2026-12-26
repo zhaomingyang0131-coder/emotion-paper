@@ -1379,6 +1379,55 @@ try { (() => {
     removeScratch(); showDirect(); scratchSkip.hidden = true;
   });
   if (cookie) {
+    let soundOn = true, audioCtx = null;
+    const soundBtn = $("#cookie-sound");
+    if (soundBtn) soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "脆响：开" : "脆响：关";
+      soundBtn.setAttribute("aria-pressed", String(soundOn));
+    });
+    const crackSound = () => {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const t0 = audioCtx.currentTime;
+        /* 三段短噪声脆响：掰开的咔嚓声 */
+        [0, 0.07, 0.15].forEach((off, i) => {
+          const dur = 0.09 - i * 0.02;
+          const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let n = 0; n < ch.length; n++) ch[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / ch.length, 2.2);
+          const src = audioCtx.createBufferSource(); src.buffer = buf;
+          const bp = audioCtx.createBiquadFilter(); bp.type = "bandpass";
+          bp.frequency.value = 2100 - i * 450; bp.Q.value = 0.9;
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.5 - i * 0.13, t0 + off);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + off + dur);
+          src.connect(bp); bp.connect(gain); gain.connect(audioCtx.destination);
+          src.start(t0 + off);
+        });
+      } catch (err) { /* 无音频也不挡路 */ }
+    };
+    const crumbs = () => {
+      if (!cookiePanel || !cookiePanel.animate) return;
+      const r = cookie.getBoundingClientRect(), pr = cookiePanel.getBoundingClientRect();
+      const cx = r.left - pr.left + r.width / 2, cy = r.top - pr.top + r.height / 2;
+      for (let i = 0; i < 28; i++) {
+        const c = document.createElement("i"); c.className = "cookie-crumb";
+        const s = 3 + Math.random() * 7;
+        c.style.width = s + "px"; c.style.height = s * 0.8 + "px";
+        c.style.left = cx + "px"; c.style.top = cy + "px";
+        cookiePanel.appendChild(c);
+        const dx = (Math.random() - 0.5) * 230, up = -(30 + Math.random() * 80), down = 90 + Math.random() * 70;
+        c.animate([
+          { transform: "translate(-50%,-50%) rotate(0)", opacity: 1 },
+          { transform: `translate(${dx * 0.6}px,${up}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: 0.42 },
+          { transform: `translate(${dx}px,${down}px) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 }
+        ], { duration: 750 + Math.random() * 450, easing: "cubic-bezier(.2,.7,.4,1)" });
+        setTimeout(() => c.remove(), 1250);
+      }
+    };
     const crackCookie = () => {
       if (cookie.classList.contains("open")) {
         cookie.classList.remove("open");
@@ -1388,7 +1437,9 @@ try { (() => {
       }
       pick();
       if (fortune && current) fortune.textContent = current.title;
+      crackSound();
       cookie.classList.add("open");
+      crumbs();
       showDirect(); /* 掰开后直接是内容本身 */
       const r = cookie.getBoundingClientRect(), pr = cookiePanel.getBoundingClientRect();
       burst(cookiePanel, r.left - pr.left + r.width / 2, r.top - pr.top + r.height / 2);
@@ -1397,36 +1448,257 @@ try { (() => {
     cookie.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crackCookie(); } });
   }
   if (globe && crank && dropBall) {
-    const colors = ["#d69aab", "#ffd23f", "#f6c3d2", "#5db8d6", "#fbdce5", "#5ec98a", "#8fa3e8"];
-    for (let i = 0; i < 16; i++) {
-      const b = document.createElement("div");
-      b.className = "g-ball"; b.style.background = colors[i % colors.length];
-      b.style.left = (8 + Math.random() * 68) + "px"; b.style.top = (38 + Math.random() * 56) + "px";
-      globe.appendChild(b);
+    /* ===== 物理扭蛋机：玻璃罩内彩蛋互相碰撞，掉出后弹跳滚停 ===== */
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const PALETTE = [
+      ["#f6c3d2", "#fff3f7"], ["#ffd23f", "#fff7d6"], ["#8fd0e8", "#eaf7fd"],
+      ["#a8e0c0", "#eefaf2"], ["#c9b8f2", "#f3efff"], ["#ffb59a", "#fff0e8"],
+      ["#f49ac1", "#ffe3f0"], ["#7fd6c9", "#e6fbf7"]
+    ];
+    const cv = document.createElement("canvas");
+    cv.className = "gumball-canvas";
+    cv.setAttribute("aria-hidden", "true");
+    globe.appendChild(cv);
+    const ctx = cv.getContext && cv.getContext("2d");
+    let W = 0, balls = [], raf = 0, lastT = 0, running = false, panelSeen = false;
+    const rand = (a, b) => a + Math.random() * (b - a);
+    function makeBalls() {
+      balls = [];
+      const R = W / 2;
+      for (let i = 0; i < 18; i++) {
+        const r = W * rand(0.088, 0.112);
+        const a = Math.random() * Math.PI * 2, d = Math.random() * (R - r - 6) * 0.8;
+        balls.push({
+          x: R + Math.cos(a) * d, y: R * 0.45 + Math.sin(a) * d * 0.5,
+          vx: rand(-40, 40), vy: rand(-10, 30), r,
+          c: PALETTE[i % PALETTE.length], rot: rand(0, 6.28), vr: rand(-1, 1),
+          face: i % 3, squash: 0, blink: rand(1.5, 4.5)
+        });
+      }
     }
-    let turning = false, ang = 0, total = 0, lastA = 0;
+    function resize() {
+      const s = globe.clientWidth;
+      if (!s || !ctx) return false;
+      if (Math.abs(s - W) < 2 && balls.length) return true;
+      const ratio = W ? s / W : 1;
+      W = s;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = W * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!balls.length) makeBalls();
+      else balls.forEach((b) => { b.x *= ratio; b.y *= ratio; b.r *= ratio; });
+      return true;
+    }
+    function step(dt) {
+      const R = W / 2, g = W * 3.4;
+      for (const b of balls) {
+        b.vy += g * dt;
+        b.vx *= Math.pow(0.35, dt); b.vy *= Math.pow(0.75, dt);
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        b.rot += (b.vx / Math.max(b.r, 1)) * dt * 0.7 + b.vr * dt;
+        b.vr *= Math.pow(0.4, dt);
+        b.squash *= Math.pow(0.001, dt);
+        b.blink -= dt; if (b.blink < -0.14) b.blink = rand(1.8, 4.8);
+        const dx = b.x - R, dy = b.y - R, dist = Math.hypot(dx, dy), max = R - b.r - 3;
+        if (dist > max && dist > 0) {
+          const nx = dx / dist, ny = dy / dist;
+          b.x = R + nx * max; b.y = R + ny * max;
+          const vn = b.vx * nx + b.vy * ny;
+          if (vn > 0) {
+            b.vx -= 1.55 * vn * nx; b.vy -= 1.55 * vn * ny;
+            b.vx *= 0.92; b.vy *= 0.92;
+            if (vn > W * 0.55) b.squash = Math.min(0.22, vn / (W * 3));
+          }
+        }
+      }
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        const min = a.r + b.r, d2 = dx * dx + dy * dy;
+        if (d2 >= min * min || d2 === 0) continue;
+        const d = Math.sqrt(d2); dx /= d; dy /= d;
+        const overlap = (min - d) / 2;
+        a.x -= dx * overlap; a.y -= dy * overlap;
+        b.x += dx * overlap; b.y += dy * overlap;
+        const rvn = (b.vx - a.vx) * dx + (b.vy - a.vy) * dy;
+        if (rvn < 0) {
+          const imp = -rvn * 0.86;
+          a.vx -= imp * dx; a.vy -= imp * dy;
+          b.vx += imp * dx; b.vy += imp * dy;
+          a.vr += rand(-0.6, 0.6); b.vr += rand(-0.6, 0.6);
+          if (-rvn > W * 0.7) { a.squash = Math.max(a.squash, 0.14); b.squash = Math.max(b.squash, 0.14); }
+        }
+      }
+    }
+    function drawBall(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      const sq = b.squash || 0;
+      ctx.scale(1 + sq, 1 - sq);
+      ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 6.284); ctx.clip();
+      ctx.rotate(b.rot);
+      ctx.fillStyle = b.c[1]; ctx.fillRect(-b.r, -b.r, b.r * 2, b.r * 2);
+      ctx.fillStyle = b.c[0]; ctx.beginPath(); ctx.arc(0, 0, b.r, Math.PI, 0); ctx.closePath(); ctx.fill();
+      /* 两半壳接缝 */
+      ctx.strokeStyle = "rgba(55,48,77,.20)"; ctx.lineWidth = Math.max(1.2, b.r * 0.05);
+      ctx.beginPath();
+      for (let x = -b.r; x <= b.r; x += 3) {
+        const y = Math.sin(x / b.r * 3.1) * b.r * 0.045;
+        x === -b.r ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      /* 可爱小脸 / 花纹，随蛋滚动 */
+      ctx.fillStyle = "rgba(55,48,77,.78)";
+      if (b.face === 0) {
+        const blink = b.blink < 0 ? 0.15 : 1;
+        for (const s of [-1, 1]) {
+          ctx.beginPath();
+          ctx.ellipse(s * b.r * 0.34, -b.r * 0.18, b.r * 0.075, b.r * 0.11 * blink, 0, 0, 6.284);
+          ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(55,48,77,.78)"; ctx.lineWidth = Math.max(1.2, b.r * 0.055); ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(0, b.r * 0.08, b.r * 0.24, 0.25, Math.PI - 0.25); ctx.stroke();
+        ctx.fillStyle = "rgba(244,130,165,.55)";
+        for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * b.r * 0.55, b.r * 0.12, b.r * 0.15, b.r * 0.09, 0, 0, 6.284); ctx.fill(); }
+      } else if (b.face === 1) {
+        ctx.font = `${b.r * 0.72}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillText("✿", 0, -b.r * 0.28);
+      } else {
+        ctx.fillStyle = "rgba(255,255,255,.75)";
+        for (const [px, py] of [[-0.42, -0.45], [0.1, -0.62], [0.48, -0.3], [-0.15, -0.2]]) {
+          ctx.beginPath(); ctx.arc(px * b.r, py * b.r, b.r * 0.09, 0, 6.284); ctx.fill();
+        }
+      }
+      ctx.restore();
+      /* 高光 */
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(-0.6);
+      const hg = ctx.createRadialGradient(-b.r * 0.38, -b.r * 0.45, 1, -b.r * 0.38, -b.r * 0.45, b.r * 0.75);
+      hg.addColorStop(0, "rgba(255,255,255,.85)"); hg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = hg;
+      ctx.beginPath(); ctx.ellipse(-b.r * 0.34, -b.r * 0.42, b.r * 0.42, b.r * 0.24, 0, 0, 6.284); ctx.fill();
+      ctx.restore();
+    }
+    function draw() {
+      if (!ctx || !W) return;
+      ctx.clearRect(0, 0, W, W);
+      const R = W / 2;
+      const bg = ctx.createRadialGradient(R * 0.7, R * 0.55, R * 0.2, R, R, R);
+      bg.addColorStop(0, "rgba(255,255,255,.75)"); bg.addColorStop(0.7, "rgba(230,244,252,.35)"); bg.addColorStop(1, "rgba(190,220,240,.45)");
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(R, R, R - 2, 0, 6.284); ctx.fill();
+      /* 蛋的软影 */
+      for (const b of balls) {
+        ctx.fillStyle = "rgba(55,48,77,.10)";
+        ctx.beginPath(); ctx.ellipse(b.x, Math.min(W - 10, b.y + b.r * 0.92), b.r * 0.8, b.r * 0.2, 0, 0, 6.284); ctx.fill();
+      }
+      [...balls].sort((a, b) => a.y - b.y).forEach(drawBall);
+      /* 玻璃反光 */
+      ctx.save();
+      ctx.beginPath(); ctx.arc(R, R, R - 2, 0, 6.284); ctx.clip();
+      ctx.rotate(-0.5);
+      const shine = ctx.createLinearGradient(0, -W * 0.2, 0, W * 0.75);
+      shine.addColorStop(0, "rgba(255,255,255,.55)"); shine.addColorStop(0.35, "rgba(255,255,255,.10)"); shine.addColorStop(0.6, "rgba(255,255,255,0)");
+      ctx.fillStyle = shine;
+      ctx.beginPath(); ctx.ellipse(W * 0.18, W * 0.28, W * 0.34, W * 0.13, 0, 0, 6.284); ctx.fill();
+      ctx.restore();
+    }
+    function frame(t) {
+      if (!running) return;
+      const dt = Math.min(0.033, (t - lastT) / 1000 || 0.016);
+      lastT = t;
+      step(dt / 2); step(dt / 2);
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (running || reduced || !ctx) return;
+      if (!resize()) return;
+      running = true; lastT = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function stir(power) {
+      if (!resize()) return;
+      for (const b of balls) {
+        const dx = b.x - W / 2;
+        b.vx += rand(-1, 1) * W * power + (dx > 0 ? -1 : 1) * W * power * 0.35;
+        b.vy -= rand(0.55, 1.25) * W * power;
+        b.vr += rand(-3, 3);
+      }
+      if (reduced) { step(0.016); draw(); } else start();
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => {
+        panelSeen = es.some((e) => e.isIntersecting);
+        if (panelSeen && !document.hidden) { resize(); reduced ? draw() : start(); } else stop();
+      }, { threshold: 0.05 }).observe(globe);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop(); else if (panelSeen) start();
+    });
+    window.addEventListener("resize", () => { if (resize() && reduced) draw(); });
+    globe.addEventListener("pointerdown", () => stir(0.85));
+
+    let turning = false, ang = 0, total = 0, lastA = 0, dropping = false, settled = false, opened = false;
     const angleOf = (e) => { const r = crank.getBoundingClientRect();
       return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
     const dropOne = () => {
+      if (dropping) return;
+      dropping = true; settled = false; opened = false;
       pick();
       hideBoth();
-      dropBall.hidden = false; dropBall.textContent = ""; dropBall.classList.remove("opened");
-      dropBall.style.background = colors[Math.floor(Math.random() * colors.length)];
-      dropBall.style.animation = "none"; void dropBall.offsetWidth;
-      dropBall.style.animation = "drop-bounce .7s ease";
+      stir(1.15);
+      const pair = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      setTimeout(() => {
+        dropBall.hidden = false; dropBall.textContent = ""; dropBall.classList.remove("opened");
+        dropBall.style.setProperty("--c1", pair[0]);
+        dropBall.style.setProperty("--c2", pair[1]);
+        dropBall.style.background = "";
+        if (reduced) {
+          dropBall.style.transform = "";
+          settled = true; dropping = false;
+          return;
+        }
+        /* 出口掉落：重力下落、落地弹跳衰减、滚动停稳 */
+        let y = -86, vy = 30, rot = rand(-24, 24), vr = rand(-160, 160), squash = 0, last = performance.now();
+        const fall = (t) => {
+          const dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+          vy += 1900 * dt; y += vy * dt; rot += vr * dt;
+          squash *= Math.pow(0.001, dt);
+          if (y >= 0) {
+            y = 0;
+            if (Math.abs(vy) > 130) {
+              vy = -vy * 0.52; vr *= 0.55; squash = Math.min(0.24, Math.abs(vy) / 2600);
+            } else {
+              dropBall.style.transform = `translateY(0) rotate(${rot % 360}deg)`;
+              dropBall.style.setProperty("--sh", "1");
+              settled = true; dropping = false;
+              return;
+            }
+          }
+          dropBall.style.transform = `translateY(${y}px) rotate(${rot}deg) scale(${1 + squash},${1 - squash})`;
+          dropBall.style.setProperty("--sh", String(Math.max(0.25, 1 + y / 130)));
+          requestAnimationFrame(fall);
+        };
+        requestAnimationFrame(fall);
+      }, reduced ? 0 : 620);
     };
-    crank.addEventListener("pointerdown", (e) => { turning = true; total = 0; lastA = angleOf(e); try { crank.setPointerCapture(e.pointerId); } catch (err) {} });
+    crank.addEventListener("pointerdown", (e) => { turning = true; total = 0; lastA = angleOf(e); stir(0.35); try { crank.setPointerCapture(e.pointerId); } catch (err) {} });
     crank.addEventListener("pointermove", (e) => {
       if (!turning) return;
       const a = angleOf(e); let d = a - lastA;
       if (d > 180) d -= 360; if (d < -180) d += 360;
       lastA = a; ang += d; total += Math.abs(d);
       crank.style.transform = `rotate(${ang}deg)`;
+      if (Math.abs(d) > 2) stir(Math.min(0.5, Math.abs(d) / 130));
       if (total > 320) { turning = false; total = 0; dropOne(); }
     });
     crank.addEventListener("pointerup", () => { turning = false; });
+    crank.addEventListener("pointercancel", () => { turning = false; });
     crank.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ang += 360; crank.style.transform = `rotate(${ang}deg)`; dropOne(); } });
-    const openBall = () => { dropBall.textContent = "✿"; dropBall.classList.add("opened");
+    const openBall = () => {
+      if (!settled || opened) return;
+      opened = true;
+      dropBall.textContent = "✿"; dropBall.classList.add("opened");
       const host = dropBall.parentElement; host.style.position = "relative";
       const cols = ["#f6c3d2","#ffd23f","#57c7a3","#6db9e8","#a8b8f0","#fbdce5"];
       for (let i = 0; i < 42; i++) { const p = document.createElement("i"); p.className = "ball-confetti";
@@ -1441,7 +1713,6 @@ try { (() => {
     dropBall.addEventListener("click", openBall);
     dropBall.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBall(); } });
   }
-
   /* 明信片翻面：拖拽翻 / 点击翻 / 键盘 Enter·Space 翻；翻后正面不挡背面链接 */
   let drag = false, startX = 0, startY = 0, rot = 0, base = 0, moved = 0, lastSettleAt = 0;
   function syncFace() {
