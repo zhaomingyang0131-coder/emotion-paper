@@ -1,7 +1,7 @@
 /* 情绪小纸条 PWA service worker
    策略：优先网络拿新版，离线时用缓存兜底。
    只缓存本站静态核心文件；私密输入只在页面内存里，从不经过网络，也不进缓存。 */
-const CACHE = 'emotion-paper-v6';
+const CACHE = 'emotion-paper-v7';
 const CORE = [
   './',
   './index.html',
@@ -16,7 +16,7 @@ const CORE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(CORE))
+      .then((cache) => cache.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req,{cache:'no-cache'})
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
