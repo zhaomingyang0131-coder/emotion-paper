@@ -383,14 +383,6 @@ h1 em,.hero-copy h1 em,.view-heading h1 em{color:var(--accent)}
 .mode-panel{position:relative;display:grid;place-items:center;padding:26px 16px 8px;margin-bottom:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .mode-hint{font-size:12px;color:var(--faint);margin:14px 0 8px;text-align:center}
 .scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;z-index:4;border-radius:14px}
-.cookie{position:relative;width:210px;height:128px;cursor:pointer}
-.cookie-half{position:absolute;top:8px;width:106px;height:112px;background:radial-gradient(circle at 40% 35%,#f2c078,#d9963f);transition:all .55s cubic-bezier(.34,1.4,.64,1)}
-.cookie-l{left:0;border-radius:106px 8px 8px 106px;transform-origin:right center}
-.cookie-r{right:0;border-radius:8px 106px 106px 8px;transform-origin:left center}
-.cookie.open .cookie-l{transform:translateX(-42px) rotate(-16deg)}
-.cookie.open .cookie-r{transform:translateX(42px) rotate(16deg)}
-.fortune{position:absolute;left:50%;top:46px;transform:translateX(-50%) scaleX(0);background:var(--surface);border:1px solid var(--line);padding:7px 12px;font-size:12.5px;white-space:nowrap;box-shadow:0 8px 16px #37304d22;transition:transform .5s ease .18s;font-family:"Songti SC",serif;color:var(--ink-2)}
-.cookie.open .fortune{transform:translateX(-50%) scaleX(1)}
 .gumball{text-align:center}
 .globe{width:min(260px,72vw);height:min(260px,72vw);margin:0 auto;border-radius:50%;border:3px solid var(--ink);position:relative;overflow:hidden;background:#ffffff88}
 .g-ball{position:absolute;width:52px;height:52px;border-radius:50%;box-shadow:inset -3px -4px 6px #0002,inset 3px 4px 5px #fff9}
@@ -594,7 +586,6 @@ h1 em,.hero-copy h1 em,.view-heading h1 em{color:var(--coral-deep)}
 .mode-button{color:var(--muted)}
 .mode-button[data-draw="direct"][aria-pressed="true"]{background:var(--sky-deep);border-color:var(--sky-deep);color:#fff}
 .mode-button[data-draw="scratch"][aria-pressed="true"]{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff}
-.mode-button[data-draw="cookie"][aria-pressed="true"]{background:#a35b12;border-color:#a35b12;color:#fff}
 .mode-button[data-draw="gumball"][aria-pressed="true"]{background:#5f6fc2;border-color:#5f6fc2;color:#fff}
 .mood-pill{color:var(--muted)}
 .mood-pill[data-mood="开心"][aria-pressed="true"]{background:var(--lemon);border-color:var(--lemon);color:var(--ink)}
@@ -1102,7 +1093,7 @@ footer{display:none}
 .view-heading h1{font-size:29px}
 .far-tabs{top:0}
 @media(min-width:521px){.page{border-left:1px solid #f0dbe4;border-right:1px solid #f0dbe4}}
-/* ===== 物理扭蛋机 + 逼真幸运饼干（2026-12-26） ===== */
+/* ===== 物理扭蛋机（2026-12-26） ===== */
 .gumball{position:relative;padding-top:6px}
 .globe{width:min(280px,76vw);height:min(280px,76vw);border:3px solid #b9d4e8;cursor:pointer;touch-action:manipulation;
   background:radial-gradient(circle at 32% 24%,#ffffffee,#e8f4fc99 42%,#cfe6f577 78%,#b9d9ef88);
@@ -1130,46 +1121,6 @@ footer{display:none}
   background:radial-gradient(ellipse at center,#37304d45,#37304d00 72%);transform:scaleX(var(--sh));opacity:calc(.35 + var(--sh)*.45);pointer-events:none}
 .drop-ball.opened{background:linear-gradient(180deg,var(--c1) 0 49%,#37304d2e 49% 51%,var(--c2) 51% 100%)}
 
-/* 幸运饼干：烘烤色泽 + 气孔纹理 + 焦香边缘 */
-.cookie{width:min(248px,72vw);height:150px;filter:drop-shadow(0 18px 22px #7a4a1233)}
-.cookie::before{content:"";position:absolute;left:8%;right:8%;bottom:2px;height:20px;border-radius:50%;
-  background:radial-gradient(ellipse at center,#7a4a1240,#7a4a1200 72%);pointer-events:none}
-.cookie-half{top:10px;width:50%;height:126px;overflow:hidden;
-  background:
-    radial-gradient(circle at 22% 30%,#00000014 0 2px,transparent 3px),
-    radial-gradient(circle at 68% 18%,#00000012 0 2px,transparent 3px),
-    radial-gradient(circle at 45% 58%,#00000010 0 3px,transparent 4px),
-    radial-gradient(circle at 80% 66%,#00000014 0 2px,transparent 3px),
-    radial-gradient(circle at 30% 82%,#00000010 0 2px,transparent 3px),
-    radial-gradient(ellipse at 38% 30%,#f7cf8e 0%,#eeb264 42%,#dd943e 74%,#b96f24 100%);
-  background-size:34px 30px,42px 38px,52px 46px,38px 34px,46px 40px,100% 100%;
-  box-shadow:inset 0 -16px 24px #8a4f1466,inset 0 12px 20px #fff2cf88,inset -10px 0 18px #8a4f1440;
-  transition:transform .6s cubic-bezier(.22,1.45,.4,1)}
-.cookie-half::before{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;pointer-events:none;
-  background:
-    radial-gradient(circle at 18% 44%,#9a5a1c55 0 3px,transparent 5px),
-    radial-gradient(circle at 56% 26%,#9a5a1c44 0 2px,transparent 4px),
-    radial-gradient(circle at 74% 52%,#9a5a1c4d 0 3px,transparent 5px),
-    radial-gradient(circle at 36% 74%,#9a5a1c40 0 2px,transparent 4px),
-    radial-gradient(ellipse at 50% 108%,#7a3f0e88,transparent 62%)}
-.cookie-half::after{content:"";position:absolute;left:12%;top:6%;width:52%;height:30%;border-radius:50%;
-  background:radial-gradient(ellipse at center,#fff6da99,#fff6da00 72%);transform:rotate(-18deg);pointer-events:none}
-.cookie-l{left:0;border-radius:126px 10px 18px 126px;transform-origin:88% 72%;
-  clip-path:polygon(0 8%,72% 0,100% 22%,94% 38%,100% 52%,93% 66%,100% 82%,76% 100%,0 94%)}
-.cookie-r{right:0;border-radius:10px 126px 126px 18px;transform-origin:12% 72%;
-  clip-path:polygon(28% 0,100% 8%,100% 94%,24% 100%,0 82%,7% 66%,0 52%,6% 38%,0 22%)}
-.cookie.open .cookie-l{transform:translate(-46px,10px) rotate(-19deg)}
-.cookie.open .cookie-r{transform:translate(46px,10px) rotate(19deg)}
-.fortune{top:34px;max-width:86%;white-space:normal;text-align:center;line-height:1.55;padding:9px 14px;border-radius:3px;
-  background:linear-gradient(180deg,#fffdf4,#fdf3d8);border:1px solid #e3cf9e;color:#6b4a1f;
-  box-shadow:0 10px 20px #7a4a1230;transform:translate(-50%,16px) scaleX(.2) rotate(-2deg);opacity:0;
-  transition:transform .65s cubic-bezier(.22,1.4,.4,1) .22s,opacity .3s ease .22s}
-.cookie.open .fortune{transform:translate(-50%,-8px) scaleX(1) rotate(-2deg);opacity:1}
-.cookie-crumb{position:absolute;width:7px;height:6px;border-radius:2px;pointer-events:none;z-index:6;
-  background:radial-gradient(circle at 35% 30%,#f2c078,#b96f24);box-shadow:0 2px 4px #7a4a1233}
-.cookie-sound{margin-top:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
-  border-radius:999px;padding:8px 16px;font-size:13px;min-height:44px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.cookie-half,.fortune{transition:none}.cookie-crumb{display:none}}
 /* 首页入口与底部五导航对应：写心事/看世界/去远方/自己 2×2 */
 .home-choices .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* ===== 逐页贴合手机（2026-12-26）：去顶部大空白、宽度贴合视口 ===== */
@@ -1213,3 +1164,10 @@ main{padding:2px 16px calc(92px + env(safe-area-inset-bottom))}
 .album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 img,canvas,video{max-width:100%}
 @media(max-width:360px){.choice-grid{grid-template-columns:1fr 1fr}.choice-card{min-height:112px;padding:13px}}
+
+/* ===== 修复整屏黑留白（2026-12-26）：背景全屏、底色桃花粉、不裁切 ===== */
+html,body{background:#fdf3f6;width:100%;max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.page{width:100%;background:radial-gradient(ellipse at 50% 0%,#fffdf8 0%,#fdf3f6 55%,#fbdce5 130%)}
+main{width:100%;overflow-x:hidden}
+.view{width:100%;max-width:100%;overflow-x:clip}
